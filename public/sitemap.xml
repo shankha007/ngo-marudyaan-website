@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Every real page on the site, for search engines.
      When you add a page to src/App.jsx and public/_redirects, add it here too.
-     (The navigation test checks that all three lists match.) -->
+     (The navigation test checks that all three lists match.)
+     The build adds each page's project photos to the published copy
+     (scripts/seo.mjs), so they can show up in Google Images. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://marudyaan.com/</loc></url>
   <url><loc>https://marudyaan.com/about</loc></url>
