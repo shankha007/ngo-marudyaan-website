@@ -8,6 +8,10 @@ import { securityHeadersPlugin, siteHeaders } from './scripts/security-headers.m
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), tailwindcss(), projectPhotosPlugin(), seoPlugin(), securityHeadersPlugin()],
+  // the footer's © year in the pre-built HTML (see src/components/Footer.jsx)
+  define: {
+    __BUILD_YEAR__: JSON.stringify(new Date().getFullYear()),
+  },
   // `npm run preview` (and so `npm test`) sends the live site's security
   // headers from public/_headers. Not in `npm run dev`, whose hot reload
   // needs scripts the policy would block.

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { photoInfo, srcSetFor } from "../data/gallery";
+import useHydrated from "../hooks/useHydrated";
 
 /* An <img> that loads fast. For photos under /images/projects/ it adds:
    - the small WebP copies, so the browser downloads only the size it
@@ -12,6 +13,8 @@ import { photoInfo, srcSetFor } from "../data/gallery";
 export default function Photo({ src, alt = "", sizes = "100vw", priority = false, style, ...rest }) {
   const info = photoInfo(src);
   const [loaded, setLoaded] = useState(false);
+  // the blurred preview is an inline style: not in the pre-built HTML
+  const hydrated = useHydrated();
 
   const responsive = info && {
     srcSet: srcSetFor(info),
@@ -20,6 +23,7 @@ export default function Photo({ src, alt = "", sizes = "100vw", priority = false
     height: info.height,
   };
   const preview = info &&
+    hydrated &&
     !loaded && {
       backgroundImage: `url("${info.blur}")`,
       backgroundSize: "cover",

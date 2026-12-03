@@ -21,7 +21,7 @@ export const pages = {
   "/about": {
     titleKey: "about.title",
     description:
-      "Who NGO Marudyaan is and what it does: its mission, values and programmes in education for children, festivals for everyone and winter relief, plus its team and registration details.",
+      "Meet NGO Marudyaan, volunteers in Kolkata since 2017: our mission, our programmes in education, festivals and winter relief, our team and registration.",
   },
   "/past-works": {
     titleKey: "works.title",
@@ -35,7 +35,8 @@ export const pages = {
   },
   "/get-involved": {
     titleKey: "involved.title",
-    description: "Volunteer, donate goods, lend a skill or partner with NGO Marudyaan in Kolkata.",
+    description:
+      "Volunteer with NGO Marudyaan in Kolkata: join a weekend drive, donate clothes, books or blankets, lend a skill, or take on a drive with your company or college.",
   },
   "/request-help": {
     titleKey: "help.title",
@@ -49,7 +50,7 @@ export const pages = {
   },
   "/contact": {
     titleKey: "contact.title",
-    description: `Contact NGO Marudyaan, Kolkata — ${site.contact.phone}, ${site.contact.email}.`,
+    description: `Contact NGO Marudyaan in Belgharia, Kolkata. Call ${site.contact.phone}, email ${site.contact.email} or send us a message from this page.`,
   },
   "/privacy": {
     titleKey: "privacy.title",

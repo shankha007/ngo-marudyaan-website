@@ -454,7 +454,7 @@ Flags: `--live`, `--quick`, `--only=smoke,features`, `--base=<url>`, `--no-build
 | [add-photos.mjs](../scripts/add-photos.mjs) | `npm run add-photos`: copies photos into an album as `01.jpg`…, skips duplicates, stops at 5 |
 | [project-photos.mjs](../scripts/project-photos.mjs) | Vite plugin: lists album photos (max 5), makes WebP copies at 400/800/1600 px plus blur previews (cached), preloads the banner photo |
 | [og-image.mjs](../scripts/og-image.mjs) | `npm run og-image`: renders `public/images/og-image.jpg` (1200×630) from `site.js` |
-| [seo.mjs](../scripts/seo.mjs) | Fills in `__SITE_URL__` and adds structured data |
+| [seo.mjs](../scripts/seo.mjs) | Fills in `__SITE_URL__`, adds structured data, and at build time writes each page's HTML file with its own title, description, canonical and its content pre-rendered by [src/entry-server.jsx](../src/entry-server.jsx) |
 | [security-headers.mjs](../scripts/security-headers.mjs) | Checks `_headers` ⇄ `vercel.json` and the CSP hash |
 
 ---
@@ -464,6 +464,7 @@ Flags: `--live`, `--quick`, `--only=smoke,features`, `--base=<url>`, `--no-build
 - **Bilingual everything.** Use `t("key")` for labels and `tr({ en, bn })` for content. Never hard-code visible English in JSX, including `aria-label` and `alt`.
 - **Store ids, not display text**, in state, so a language switch re-renders correctly.
 - **One `<h1>` per page:** `PageHeader` on inner pages, `HeroBanner` on Home.
+- **Render the same at build time and in the browser.** Each page's HTML is pre-rendered in English and React takes it over (`hydrateRoot` in `main.jsx`). Browser-only values (storage, `window`, the date) belong in effects or behind `useHydrated()`, and inline `style` only once hydrated: the CSP blocks style attributes written into the HTML.
 - **Keep the bottom-right corner clear.** Netlify's badge sits there.
 - **Fail soft.** A missing QR, blocked storage or a crash shows something usable, never a blank screen.
 - **Placeholders are flagged by tests.** `npm test` warns about any placeholder content (QR, bank details, team names, art); the README's "Still to do" lists what waits on outside events.

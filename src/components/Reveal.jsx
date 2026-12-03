@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from "react";
+import useHydrated from "../hooks/useHydrated";
 
 /* Fades + lifts its children into view the first time they are scrolled to. */
 export default function Reveal({ as: Tag = "div", delay = 0, className = "", children, ...rest }) {
   const ref = useRef(null);
   const [visible, setVisible] = useState(false);
+  const hydrated = useHydrated();
 
   useEffect(() => {
     const node = ref.current;
@@ -28,7 +30,7 @@ export default function Reveal({ as: Tag = "div", delay = 0, className = "", chi
     <Tag
       ref={ref}
       className={`reveal ${visible ? "is-visible" : ""} ${className}`}
-      style={{ animationDelay: `${delay}ms` }}
+      style={hydrated && delay ? { animationDelay: `${delay}ms` } : undefined}
       {...rest}
     >
       {children}

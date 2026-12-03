@@ -16,17 +16,32 @@ function readInitialLang() {
   return nav.toLowerCase().startsWith("bn") ? "bn" : "en";
 }
 
-export function LanguageProvider({ children }) {
-  const [lang, setLang] = useState(readInitialLang);
+/* `hydrating`: React is taking over a page's pre-built HTML, which is in
+   English (scripts/seo.mjs). Every part must first render exactly that, so
+   the page starts in English and switches to the visitor's language once
+   React has taken all of it over — see <SettleLanguage> in App.jsx. */
+export function LanguageProvider({ hydrating = false, children }) {
+  const [lang, setLangState] = useState(() => (hydrating ? "en" : readInitialLang()));
+
+  const settle = useCallback(() => {
+    if (!hydrating) return;
+    const wanted = readInitialLang();
+    if (wanted !== "en") setLangState(wanted);
+  }, [hydrating]);
 
   useEffect(() => {
+    document.documentElement.setAttribute("lang", lang);
+  }, [lang]);
+
+  /* remembered only when the visitor picks a language */
+  const setLang = useCallback((next) => {
     try {
-      window.localStorage.setItem(STORAGE_KEY, lang);
+      window.localStorage.setItem(STORAGE_KEY, next);
     } catch {
       /* ignore */
     }
-    document.documentElement.setAttribute("lang", lang);
-  }, [lang]);
+    setLangState(next);
+  }, []);
 
   /* UI label lookup: t("nav.home") */
   const t = useCallback(
@@ -44,11 +59,11 @@ export function LanguageProvider({ children }) {
     [lang],
   );
 
-  const toggle = useCallback(() => setLang((l) => (l === "en" ? "bn" : "en")), []);
+  const toggle = useCallback(() => setLang(lang === "en" ? "bn" : "en"), [lang, setLang]);
 
   const value = useMemo(
-    () => ({ lang, setLang, toggle, t, tr }),
-    [lang, toggle, t, tr],
+    () => ({ lang, setLang, toggle, t, tr, settle }),
+    [lang, setLang, toggle, t, tr, settle],
   );
 
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;

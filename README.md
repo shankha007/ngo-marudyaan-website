@@ -308,8 +308,12 @@ doesn't exist, one missing from the sitemap is harder for Google to find, and on
 
 **Page titles and descriptions** for search results live in `src/data/pages.js`. The build
 writes one HTML file per page (`about.html`, `donate.html`, …) with that page's title,
-description and canonical link already in it, so Google, Bing and WhatsApp / Facebook previews
-see the right page without running any JavaScript.
+description and canonical link already in it, and the page's whole content too (in English):
+its headings, text, photos and links. So Google, Bing and WhatsApp / Facebook previews see the
+right page without running any JavaScript, and visitors see it before the JavaScript arrives.
+React then takes that HTML over. Anything that can only be known in the browser (the visitor's
+language, the year, an inline style) must wait for `useHydrated()` in a component, or the page
+would not match its HTML; `npm test` catches it as a console error.
 
 **Link previews.** When someone shares the site on WhatsApp or Facebook, the preview shows
 `public/images/og-image.jpg`. If you change the NGO's name or tagline, remake it with
