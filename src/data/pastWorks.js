@@ -66,6 +66,7 @@ export const pastWorks = [
     date: "2020-05-16",
     place: { en: "Belgharia, Kolkata", bn: "বেলঘরিয়া, কলকাতা" },
     category: "winter",
+    project: "2020-covid-relief",
     title: { en: "Covid Relief", bn: "কোভিড ত্রাণ" },
     summary: {
       en: "When the lockdown took away daily work, we brought food to families who had nothing left to fall back on. The Corona Relief Project carried on side by side with our Amphan relief.",
@@ -101,6 +102,7 @@ export const pastWorks = [
     date: "2019-07-03",
     place: { en: "Indian Museum, Kolkata", bn: "ভারতীয় সংগ্রহশালা, কলকাতা" },
     category: "education",
+    project: "2019-indian-museum-excursion",
     title: { en: "A day at the Indian Museum", bn: "ভারতীয় সংগ্রহশালায় একটি দিন" },
     summary: {
       en: "We took a group of children from poor families to the Indian Museum in Kolkata, for a day of looking at history up close instead of reading about it in a classroom.",
@@ -124,6 +126,7 @@ export const pastWorks = [
     date: "2018-08-17",
     place: { en: "Shantipur, West Bengal", bn: "শান্তিপুর, পশ্চিমবঙ্গ" },
     category: "education",
+    project: "2018-shantipur-children",
     title: { en: "For the children of Shantipur", bn: "শান্তিপুরের শিশুদের পাশে" },
     summary: {
       en: "Our first work outside Kolkata: volunteers travelled to Shantipur to help children from poor families there.",
@@ -134,6 +137,7 @@ export const pastWorks = [
     id: "help-an-author",
     date: "2018-06-15",
     category: "education",
+    project: "2018-help-an-author",
     title: { en: "Help an Author", bn: "লেখকের পাশে" },
     summary: {
       en: "We helped a writer who needed support to get their work out to readers.",
@@ -145,6 +149,7 @@ export const pastWorks = [
     date: "2017-12-25",
     place: { en: "Streets of Kolkata", bn: "কলকাতার পথে" },
     category: "winter",
+    project: "2017-first-winter-project",
     title: { en: "Our first winter project", bn: "আমাদের প্রথম শীতবস্ত্র উদ্যোগ" },
     summary: {
       en: "Where it all began: on Christmas Day 2017 our volunteers went out on the streets of Kolkata with warm clothes for people spending the winter on the footpath.",
