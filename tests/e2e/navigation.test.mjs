@@ -69,6 +69,32 @@ export default async function navigation({ browser, base, live, report }) {
     );
   }
 
+  /* ---- each page's raw HTML already holds the page itself (scripts/seo.mjs): its heading,
+          text and links, so search engines read it without running JavaScript ---- */
+  {
+    const wrong = [];
+    for (const path of inRedirects) {
+      if (!pages[path]) continue;
+      const html = await (await fetch(base + path)).text();
+      const root = html.match(/<div id="root" data-page="([^"]*)">([\s\S]*)<\/div>\s*<\/body>/);
+      if (!root) {
+        wrong.push(`${path}: empty <div id="root">`);
+        continue;
+      }
+      const [, label, content] = root;
+      const text = content.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+      const h1 = (content.match(/<h1[\s>]/g) || []).length;
+      const links = new Set([...content.matchAll(/<a [^>]*href="(\/[^"#]*)/g)].map((m) => m[1]));
+      const missing = inRedirects.filter((p) => !links.has(p));
+      if (label !== path) wrong.push(`${path}: built for "${label}"`);
+      if (h1 !== 1) wrong.push(`${path}: ${h1} <h1>`);
+      if (text.length < 500) wrong.push(`${path}: only ${text.length} characters of text`);
+      if (missing.length) wrong.push(`${path}: no link to ${missing.join(", ")}`);
+      if (/<[^>]+\sstyle="/.test(content)) wrong.push(`${path}: inline style attribute (blocked by the CSP)`);
+    }
+    report.check(wrong.length === 0, "each page's HTML holds its heading, text and links to every page before JavaScript runs", wrong.slice(0, 4).join("; "));
+  }
+
   /* ---- every page names its own canonical address; the 404 page asks not to be indexed ---- */
   {
     const page = await openPage(browser, base);

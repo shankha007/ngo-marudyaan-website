@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { bannerSettings, bannerSlides } from "../data/banner";
 import { site, stats } from "../data/site";
+import useHydrated from "../hooks/useHydrated";
 import { useLang } from "../i18n/LanguageContext";
 import Photo from "./Photo";
 import Icon from "./Icon";
@@ -26,7 +27,12 @@ export default function HeroBanner() {
   const { t, tr, lang } = useLang();
   const slides = useMemo(() => bannerSlides.filter((s) => s.active !== false), []);
   const [index, setIndex] = useState(0);
-  const [userPaused, setUserPaused] = useState(prefersReducedMotion);
+  /* Until the visitor presses Pause/Play, follows the device's reduced-motion
+     setting — read only once React has taken over the pre-built HTML
+     (scripts/seo.mjs), which is always built unpaused. */
+  const hydrated = useHydrated();
+  const [pausedChoice, setUserPaused] = useState(null);
+  const userPaused = pausedChoice ?? (hydrated && prefersReducedMotion());
   const [hovered, setHovered] = useState(false);
   const [focusWithin, setFocusWithin] = useState(false);
   const toggleRef = useRef(null);
@@ -110,20 +116,17 @@ export default function HeroBanner() {
               {tr(slide.kicker)}
             </p>
             <h1
-              className="reveal is-visible font-display text-[2.5rem] leading-[1.04] font-bold text-balance text-white sm:text-6xl lg:text-7xl"
-              style={{ animationDelay: "90ms" }}
+              className="reveal is-visible [animation-delay:90ms]! font-display text-[2.5rem] leading-[1.04] font-bold text-balance text-white sm:text-6xl lg:text-7xl"
             >
               {tr(slide.title)}
             </h1>
             <p
-              className="reveal is-visible mt-5 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg"
-              style={{ animationDelay: "180ms" }}
+              className="reveal is-visible [animation-delay:180ms]! mt-5 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg"
             >
               {tr(slide.subtitle)}
             </p>
             <div
-              className={`reveal is-visible mt-8 flex flex-wrap gap-3 ${centred ? "justify-center" : ""}`}
-              style={{ animationDelay: "270ms" }}
+              className={`reveal is-visible [animation-delay:270ms]! mt-8 flex flex-wrap gap-3 ${centred ? "justify-center" : ""}`}
             >
               {slide.primaryCta && (
                 <Link
@@ -156,7 +159,7 @@ export default function HeroBanner() {
                     // an explicit "Play" should start rotating right away,
                     // even though the mouse is over the banner
                     if (userPaused) setHovered(false);
-                    setUserPaused((p) => !p);
+                    setUserPaused(!userPaused);
                   }}
                   aria-label={userPaused ? t("carousel.play") : t("carousel.pause")}
                   className={control}

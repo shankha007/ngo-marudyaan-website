@@ -13,10 +13,17 @@
      build time writes one HTML file per page (about.html, donate.html, …)
      plus 404.html. Netlify and Vercel serve each page its own file.
 
+   - At build time also writes each page's content into that file
+     (src/entry-server.jsx renders it, in English), so search engines and
+     link previews read the page's text and links without running any
+     JavaScript, and visitors see it before the JavaScript arrives.
+     src/main.jsx then takes the HTML over instead of drawing it again.
+
    public/robots.txt and public/sitemap.xml are static files and spell the
    domain out; the navigation test checks they match site.url. */
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { createServer } from "vite";
 import { pageTitle, pages } from "../src/data/pages.js";
 import { site } from "../src/data/site.js";
 import { strings } from "../src/i18n/strings.js";
@@ -92,6 +99,63 @@ export function withPageMeta(html, path, { notFound = false } = {}) {
 /* The file each page is served from (see public/_redirects). */
 export const pageFile = (path) => (path === "/" ? "index.html" : `${path.slice(1)}.html`);
 
+/* Renders pages of the app to HTML with src/entry-server.jsx, through a
+   short-lived Vite server so it gets the same plugins as the site (JSX,
+   the gallery's photo list…). */
+async function pageRenderer() {
+  const server = await createServer({
+    configFile: join(import.meta.dirname, "..", "vite.config.js"),
+    server: { middlewareMode: true, hmr: false, watch: null },
+    appType: "custom",
+    logLevel: "error",
+  });
+  const { render } = await server.ssrLoadModule("/src/entry-server.jsx");
+  return { page: (path) => render(path), close: () => server.close() };
+}
+
+/* Puts a page's rendered content into its <div id="root">, which names the
+   page (data-page) so src/main.jsx only takes the HTML over at that page's
+   address: a server that answers unknown addresses with index.html (Vite
+   preview, Vercel) would otherwise hand the home page to the 404 screen. */
+export function withContent(html, content, label) {
+  // Inline styles in the HTML would be blocked by the Content-Security-
+  // Policy (style-src 'self'); components add theirs once React has taken
+  // over (src/hooks/useHydrated.js).
+  if (/<[^>]+\sstyle="/.test(content)) throw new Error(`seo: the pre-built ${label} page has an inline style attribute`);
+  // React adds <link rel="preload"> hints for the images it renders without
+  // lazy loading (the logo, the banner). The site preloads exactly the one
+  // photo it needs itself (the hero-preload script in index.html), and
+  // these would also be in <body>, on every page. So they are dropped.
+  content = content.replace(/<link rel="preload" as="image"[^>]*\/?>/g, "");
+  const empty = '<div id="root"></div>';
+  if (!html.includes(empty)) throw new Error(`seo: no empty ${empty} in index.html`);
+  html = html.replace(empty, `<div id="root" data-page="${escapeHtml(label)}">${content}</div>`);
+  return withHeroPreload(html, label === "/");
+}
+
+/* The home banner's first photo (the <meta name="hero-preload"> from
+   scripts/project-photos.mjs). Now that each page's <img> tags are in its
+   HTML, the browser would reach the logo before index.html's script adds
+   the banner's preload. So the home page gets the preload as a real
+   <link> at the top of <head>, and every other page loses the tag (the
+   script then finds nothing to do). It goes straight after the viewport
+   tag: before it, a phone would pick the photo's size for a desktop-wide
+   screen and then download the right size as well. */
+function withHeroPreload(html, home) {
+  const meta = html.match(/\s*<meta name="hero-preload" content="([^"]*)">/);
+  if (!meta) return html;
+  if (!home) return html.replace(meta[0], "");
+  const link = JSON.parse(meta[1].replace(/&quot;/g, '"').replace(/&amp;/g, "&"));
+  const attrs = { rel: link.rel, as: link.as, href: link.href, imagesrcset: link.imageSrcset, imagesizes: link.imageSizes, fetchpriority: link.fetchPriority };
+  const tag = `<link ${Object.entries(attrs)
+    .filter(([, v]) => v)
+    .map(([k, v]) => `${k}="${escapeHtml(v)}"`)
+    .join(" ")}>`;
+  const viewport = html.match(/<meta name="viewport"[^>]*>/)?.[0];
+  if (!viewport) throw new Error("seo: no viewport <meta> in index.html");
+  return html.replace(meta[0], "").replace(viewport, `${viewport}\n    ${tag}`);
+}
+
 export function seoPlugin() {
   let command = "serve";
   return {
@@ -114,12 +178,19 @@ export function seoPlugin() {
        its own title, description, canonical link and link-preview tags, so
        search engines and WhatsApp / Facebook previews see the right page
        without running any JavaScript. Plus 404.html for unknown addresses. */
-    writeBundle({ dir }) {
+    async writeBundle({ dir }) {
       const shell = readFileSync(join(dir, "index.html"), "utf8");
-      for (const path of Object.keys(pages)) {
-        writeFileSync(join(dir, pageFile(path)), withPageMeta(shell, path));
+      const render = await pageRenderer();
+      try {
+        for (const path of Object.keys(pages)) {
+          const html = withPageMeta(shell, path);
+          writeFileSync(join(dir, pageFile(path)), withContent(html, await render.page(path), path));
+        }
+        const notFound = withPageMeta(shell, "/", { notFound: true });
+        writeFileSync(join(dir, "404.html"), withContent(notFound, await render.page("/404"), "404"));
+      } finally {
+        await render.close();
       }
-      writeFileSync(join(dir, "404.html"), withPageMeta(shell, "/", { notFound: true }));
     },
   };
 }
