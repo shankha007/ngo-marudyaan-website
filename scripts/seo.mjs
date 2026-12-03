@@ -156,6 +156,32 @@ function withHeroPreload(html, home) {
   return html.replace(meta[0], "").replace(viewport, `${viewport}\n    ${tag}`);
 }
 
+/* The project photos a page shows (its <img> tags under /images/projects/),
+   each once, in page order. Left out on purpose: the logo, the donation QR
+   code and the team portraits (volunteers' faces stay out of image search). */
+export function pagePhotos(content) {
+  const srcs = [...content.matchAll(/<img [^>]*?src="(\/images\/projects\/[^"]+)"/g)].map((m) => m[1]);
+  return [...new Set(srcs)];
+}
+
+/* public/sitemap.xml lists the pages; the built copy also lists each page's
+   photos (Google's image sitemap extension), so they can show up in Google
+   Images. Built from the pre-rendered pages, so it always matches them. */
+export function withSitemapImages(xml, photos) {
+  const ns = 'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"';
+  if (!xml.includes(ns)) xml = xml.replace(/<urlset xmlns="[^"]*"/, (m) => `${m} ${ns}`);
+  return xml.replace(/<url><loc>([^<]+)<\/loc><\/url>/g, (whole, loc) => {
+    const path = loc.slice(site.url.length) || "/";
+    const list = photos[path] ?? [];
+    if (!list.length) return whole;
+    const images = list.map((src) => `
+    <image:image><image:loc>${escapeHtml(site.url + src)}</image:loc></image:image>`).join("");
+    return `<url>
+    <loc>${loc}</loc>${images}
+  </url>`;
+  });
+}
+
 export function seoPlugin() {
   let command = "serve";
   return {
@@ -182,10 +208,14 @@ export function seoPlugin() {
       const shell = readFileSync(join(dir, "index.html"), "utf8");
       const render = await pageRenderer();
       try {
+        const photos = {};
         for (const path of Object.keys(pages)) {
-          const html = withPageMeta(shell, path);
-          writeFileSync(join(dir, pageFile(path)), withContent(html, await render.page(path), path));
+          const content = await render.page(path);
+          photos[path] = pagePhotos(content);
+          writeFileSync(join(dir, pageFile(path)), withContent(withPageMeta(shell, path), content, path));
         }
+        const sitemap = join(dir, "sitemap.xml");
+        writeFileSync(sitemap, withSitemapImages(readFileSync(sitemap, "utf8"), photos));
         const notFound = withPageMeta(shell, "/", { notFound: true });
         writeFileSync(join(dir, "404.html"), withContent(notFound, await render.page("/404"), "404"));
       } finally {

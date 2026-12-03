@@ -315,6 +315,11 @@ React then takes that HTML over. Anything that can only be known in the browser 
 language, the year, an inline style) must wait for `useHydrated()` in a component, or the page
 would not match its HTML; `npm test` catches it as a console error.
 
+**Photos in Google Images.** The published `sitemap.xml` also lists the project photos each page
+shows. The build adds them from the pre-rendered pages, so new albums are included
+automatically; `public/sitemap.xml` only needs the list of pages. The logo, the donation QR code
+and the team portraits are left out on purpose.
+
 **Link previews.** When someone shares the site on WhatsApp or Facebook, the preview shows
 `public/images/og-image.jpg`. If you change the NGO's name or tagline, remake it with
 `npm run og-image`.

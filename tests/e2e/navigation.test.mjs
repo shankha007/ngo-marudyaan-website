@@ -6,7 +6,7 @@ import { programs } from "../../src/data/content.js";
 import { pageTitle, pages } from "../../src/data/pages.js";
 import { site } from "../../src/data/site.js";
 import { strings } from "../../src/i18n/strings.js";
-import { ROOT, appRoutes, openPage, realRoutes, sitemapRoutes } from "./lib.mjs";
+import { ROOT, appRoutes, galleryProjects, openPage, realRoutes, sitemapRoutes } from "./lib.mjs";
 
 export const title = "Navigation & routing";
 
@@ -42,6 +42,28 @@ export default async function navigation({ browser, base, live, report }) {
       foreign.length === 0 && robotsOk,
       `sitemap.xml and robots.txt use ${site.url}`,
       `${foreign.length ? `sitemap.xml has: ${foreign.slice(0, 3).join(", ")}. ` : ""}${robotsOk ? "" : `robots.txt needs "Sitemap: ${site.url}/sitemap.xml"`}`,
+    );
+  }
+
+  /* ---- the published sitemap.xml lists each page's project photos (scripts/seo.mjs), for
+          Google Images: every Gallery photo, all of them real files, and nothing else ---- */
+  {
+    const xml = await (await fetch(base + "/sitemap.xml")).text();
+    const byPage = {};
+    for (const [, block] of xml.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+      const loc = block.match(/<loc>([^<]+)<\/loc>/)?.[1] ?? "";
+      byPage[loc.slice(site.url.length) || "/"] = [...block.matchAll(/<image:loc>([^<]+)<\/image:loc>/g)].map((m) => m[1].slice(site.url.length));
+    }
+    const all = [...new Set(Object.values(byPage).flat())];
+    const gallery = new Set(byPage["/gallery"] ?? []);
+    const notListed = galleryProjects.flatMap((p) => p.photos.map((ph) => ph.src)).filter((src) => !gallery.has(src));
+    const notPhotos = all.filter((src) => !src.startsWith("/images/projects/"));
+    const broken = [];
+    for (const src of all) if ((await fetch(base + src, { method: "HEAD" })).status !== 200) broken.push(src);
+    report.check(
+      all.length > 0 && notListed.length === 0 && notPhotos.length === 0 && broken.length === 0,
+      `sitemap.xml lists ${all.length} project photos, every Gallery photo included, all loading`,
+      `${notListed.length ? `Gallery photos missing: ${notListed.slice(0, 3).join(", ")}. ` : ""}${notPhotos.length ? `not project photos: ${notPhotos.slice(0, 3).join(", ")}. ` : ""}${broken.length ? `not found: ${broken.slice(0, 3).join(", ")}` : ""}`,
     );
   }
 

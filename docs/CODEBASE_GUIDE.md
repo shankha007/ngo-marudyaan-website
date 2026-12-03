@@ -454,7 +454,7 @@ Flags: `--live`, `--quick`, `--only=smoke,features`, `--base=<url>`, `--no-build
 | [add-photos.mjs](../scripts/add-photos.mjs) | `npm run add-photos`: copies photos into an album as `01.jpg`…, skips duplicates, stops at 5 |
 | [project-photos.mjs](../scripts/project-photos.mjs) | Vite plugin: lists album photos (max 5), makes WebP copies at 400/800/1600 px plus blur previews (cached), preloads the banner photo |
 | [og-image.mjs](../scripts/og-image.mjs) | `npm run og-image`: renders `public/images/og-image.jpg` (1200×630) from `site.js` |
-| [seo.mjs](../scripts/seo.mjs) | Fills in `__SITE_URL__`, adds structured data, and at build time writes each page's HTML file with its own title, description, canonical and its content pre-rendered by [src/entry-server.jsx](../src/entry-server.jsx) |
+| [seo.mjs](../scripts/seo.mjs) | Fills in `__SITE_URL__`, adds structured data, and at build time writes each page's HTML file with its own title, description, canonical and its content pre-rendered by [src/entry-server.jsx](../src/entry-server.jsx); adds each page's project photos to the published `sitemap.xml` |
 | [security-headers.mjs](../scripts/security-headers.mjs) | Checks `_headers` ⇄ `vercel.json` and the CSP hash |
 
 ---
