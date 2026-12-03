@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { site } from "../data/site";
+import useHydrated from "../hooks/useHydrated";
 import { useLang } from "../i18n/LanguageContext";
 import Icon from "./Icon";
 import Logo from "./Logo";
@@ -23,6 +24,9 @@ const contactLink = "-my-1 py-3 lg:-my-1.5 lg:py-1.5";
 
 export default function Footer() {
   const { t, lang } = useLang();
+  /* The pre-built HTML (scripts/seo.mjs) carries the year it was built;
+     the browser then shows the current year. */
+  const year = useHydrated() ? new Date().getFullYear() : __BUILD_YEAR__;
   const socials = [
     { key: "facebook", url: site.social.facebook, icon: "facebook", label: "Facebook" },
     { key: "instagram", url: site.social.instagram, icon: "instagram", label: "Instagram" },
@@ -133,7 +137,7 @@ export default function Footer() {
           {/* pb-20 on phones keeps the last line clear of Netlify's corner badge */}
           <div className="container-page flex flex-col gap-2 py-6 pb-20 text-xs text-white/50 sm:flex-row sm:items-center sm:justify-between sm:pb-6">
             <p>
-              © {new Date().getFullYear()} {site.name} ({site.nameBn}). {t("footer.rights")}
+              © {year} {site.name} ({site.nameBn}). {t("footer.rights")}
             </p>
             <p className="flex flex-wrap items-center gap-x-4 gap-y-1">
               <Link to="/privacy" className={`-my-3 inline-block py-3 underline-offset-2 hover:underline ${footLink}`}>

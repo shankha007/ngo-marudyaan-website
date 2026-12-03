@@ -4,6 +4,7 @@ import BackToTop from "./components/BackToTop";
 import Footer from "./components/Footer";
 import Navbar from "./components/Navbar";
 import ScrollToTop from "./components/ScrollToTop";
+import { useLang } from "./i18n/LanguageContext";
 import Home from "./pages/Home";
 
 /* Every page except Home is its own small file, downloaded only when it
@@ -21,15 +22,48 @@ const pages = {
   Privacy: () => import("./pages/Privacy"),
   NotFound: () => import("./pages/NotFound"),
 };
-const About = lazy(pages.About);
-const PastWorks = lazy(pages.PastWorks);
-const Gallery = lazy(pages.Gallery);
-const GetInvolved = lazy(pages.GetInvolved);
-const RequestHelp = lazy(pages.RequestHelp);
-const Donate = lazy(pages.Donate);
-const Contact = lazy(pages.Contact);
-const Privacy = lazy(pages.Privacy);
-const NotFound = lazy(pages.NotFound);
+/* A lazily loaded page that can also be loaded ahead (preload). Once its
+   file is in, it renders straight away instead of waiting a moment. */
+function page(load) {
+  let Loaded = null;
+  const remember = (m) => {
+    Loaded = m.default;
+    return m;
+  };
+  const Lazy = lazy(() => load().then(remember));
+  const Page = (props) => (Loaded ? <Loaded {...props} /> : <Lazy {...props} />);
+  Page.preload = () => load().then(remember);
+  return Page;
+}
+const About = page(pages.About);
+const PastWorks = page(pages.PastWorks);
+const Gallery = page(pages.Gallery);
+const GetInvolved = page(pages.GetInvolved);
+const RequestHelp = page(pages.RequestHelp);
+const Donate = page(pages.Donate);
+const Contact = page(pages.Contact);
+const Privacy = page(pages.Privacy);
+const NotFound = page(pages.NotFound);
+
+const routePages = {
+  "/about": About,
+  "/past-works": PastWorks,
+  "/gallery": Gallery,
+  "/get-involved": GetInvolved,
+  "/request-help": RequestHelp,
+  "/donate": Donate,
+  "/contact": Contact,
+  "/privacy": Privacy,
+};
+
+/* Loads the page at `path` ahead, so React can take over its pre-built
+   HTML in one go (src/main.jsx, src/entry-server.jsx). If React had to
+   wait for the page's file midway, a change made in the meantime — like
+   switching to the visitor's language — would no longer match the HTML. */
+export function preloadPage(path) {
+  if (path === "/") return Promise.resolve();
+  return (routePages[path] ?? NotFound).preload();
+}
 
 function usePrefetchPages() {
   useEffect(() => {
@@ -41,6 +75,16 @@ function usePrefetchPages() {
     const id = setTimeout(load, 2500);
     return () => clearTimeout(id);
   }, []);
+}
+
+/* Switches a pre-built page to the visitor's language (LanguageProvider).
+   It sits inside the <Suspense> below, which React takes over after the
+   header: its effect runs only once the whole page is React's, so no part
+   is still being compared with the English HTML when the language changes. */
+function SettleLanguage() {
+  const { settle } = useLang();
+  useEffect(() => settle(), [settle]);
+  return null;
 }
 
 export default function App() {
@@ -69,6 +113,7 @@ export default function App() {
           </Routes>
         </main>
         <Footer />
+        <SettleLanguage />
       </Suspense>
       <BackToTop />
     </>
