@@ -89,7 +89,6 @@ export default function HeroBanner() {
           </div>
         ))}
 
-        {/* readability wash */}
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-gradient-to-r from-night/95 via-night/65 to-night/5"

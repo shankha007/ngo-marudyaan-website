@@ -1,6 +1,6 @@
 /* Shared helpers for the end-to-end tests.
    Tests read expected values from the site's own data files (src/data,
-   src/i18n), so they keep passing when you replace the placeholder content. */
+   src/i18n), so they keep passing when the content changes. */
 import { existsSync, mkdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";

@@ -253,7 +253,7 @@ export const strings = {
     "contact.map.title": "Where we work",
     "contact.social.title": "Follow our work",
 
-    /* redesign: theme, hero extras, volunteer band */
+    /* theme, banner extras, volunteer band */
     "theme.dark": "Switch to dark mode",
     "theme.light": "Switch to light mode",
     "hero.volunteers": "{n} volunteers and counting",
@@ -537,7 +537,7 @@ export const strings = {
     "contact.map.title": "আমরা যেখানে কাজ করি",
     "contact.social.title": "আমাদের কাজ দেখুন",
 
-    /* redesign: theme, hero extras, volunteer band */
+    /* theme, banner extras, volunteer band */
     "theme.dark": "ডার্ক মোড চালু করুন",
     "theme.light": "লাইট মোড চালু করুন",
     "hero.volunteers": "{n} জন স্বেচ্ছাসেবক, আরও বাড়ছে",

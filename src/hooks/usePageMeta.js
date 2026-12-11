@@ -21,8 +21,8 @@ const setMeta = (attr, key, content) =>
      as the one page /about;
    - og:title / og:description, so a shared link previews the right page;
    - `noindex` (the 404 page) asks search engines to leave the page out.
-   (A front-end-only site has no server rendering, so this runs on mount;
-   Google runs the page's JavaScript and reads the updated tags.) */
+   Each page's built HTML already has these tags in English (scripts/seo.mjs);
+   this keeps them right as the visitor changes language or page. */
 export default function usePageMeta(title, description, { noindex = false } = {}) {
   const { pathname } = useLocation();
 

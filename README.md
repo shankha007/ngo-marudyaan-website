@@ -159,14 +159,11 @@ Add a key to **both** `en` and `bn`, then use it as `t("your.key")`.
 
 ---
 
-## Placeholder images
+## Programme pictures
 
-The `.svg` images in `public/images/` (the `work-*.svg` programme pictures) are generated
-placeholders. Every programme currently links to a project album, so it shows that album's
-cover photo instead and these drawings are not used. They only appear for a programme with no
-`project` set. To give such a programme a real picture, point its `image` at a gallery photo,
-e.g. `image: "/images/projects/2021-micro-library/09.jpg"`. JPG, PNG and WebP all work.
-JPG, PNG and WebP all work.
+Every programme links to a project album, so it shows that album's cover photo. Its `image`
+is only used if it has no `project`; it points at a gallery photo, e.g.
+`image: "/images/projects/2021-micro-library/01.jpg"`. JPG, PNG and WebP all work.
 
 Recommended sizes: banner **1600×900**, programme images **1000×750**. Gallery photos can be
 any shape (thumbnails are cropped square; the full photo shows when opened).

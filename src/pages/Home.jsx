@@ -68,8 +68,8 @@ export default function Home() {
     ...galleryProjects.flatMap((p) => p.photos.filter((ph) => ph.src !== p.coverSrc).map((ph) => ({ ...ph, project: p }))),
   ].slice(0, 6);
 
-  /* the big card in the "what we do" grid: the first programme with real
-     project photos (placeholder drawings look odd that large) */
+  /* the big card in the "what we do" grid: the first programme with a
+     photo album */
   const featured = programs.find((p) => findProject(p.project)) ?? programs[0];
   const workCards = [featured, ...programs.filter((p) => p !== featured)];
 

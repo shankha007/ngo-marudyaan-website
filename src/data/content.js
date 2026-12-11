@@ -15,7 +15,7 @@ export const programs = [
   {
     id: "education",
     icon: "book",
-    image: "/images/work-education.svg",
+    image: "/images/projects/2021-micro-library/01.jpg",
     project: "2021-micro-library",
     title: { en: "Education & Learning", bn: "শিক্ষা ও পাঠ" },
     summary: {
@@ -38,7 +38,7 @@ export const programs = [
   {
     id: "festival",
     icon: "gift",
-    image: "/images/work-festival.svg",
+    image: "/images/projects/2022-sharodiya-sahosathi/03.jpg",
     project: "2022-sharodiya-sahosathi",
     title: { en: "Festivals for Everyone", bn: "সবার জন্য উৎসব" },
     summary: {
@@ -61,7 +61,7 @@ export const programs = [
   {
     id: "winter",
     icon: "blanket",
-    image: "/images/work-winter.svg",
+    image: "/images/projects/2019-netaji-jayanti-winter-drive/01.jpg",
     project: "2019-netaji-jayanti-winter-drive",
     title: { en: "Winter & Relief", bn: "শীতবস্ত্র ও ত্রাণ" },
     summary: {

@@ -183,7 +183,7 @@ export default function About() {
         </div>
       </section>
 
-      {/* what we do: one section per programme (this was the Our Work page) */}
+      {/* what we do: one section per programme */}
       <div id="our-work" className="scroll-mt-28 pt-20 sm:pt-24">
         <div className="container-page">
           <SectionHeading kicker={t("home.work.kicker")} title={t("work.title")} sub={t("work.sub")} />

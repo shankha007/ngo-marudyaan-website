@@ -5,7 +5,6 @@ import { projectPhotosPlugin } from './scripts/project-photos.mjs'
 import { seoPlugin } from './scripts/seo.mjs'
 import { securityHeadersPlugin, siteHeaders } from './scripts/security-headers.mjs'
 
-// https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), tailwindcss(), projectPhotosPlugin(), seoPlugin(), securityHeadersPlugin()],
   // the footer's © year in the pre-built HTML (see src/components/Footer.jsx)

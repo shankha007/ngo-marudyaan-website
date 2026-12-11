@@ -25,7 +25,6 @@ function WorkPicture({ work, sizes, className }) {
   );
 }
 
-/* date · place line */
 function WorkMeta({ work }) {
   const { tr, lang } = useLang();
   return (

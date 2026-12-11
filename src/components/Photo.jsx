@@ -9,7 +9,7 @@ import useHydrated from "../hooks/useHydrated";
    - a blurred preview, shown until the photo arrives.
    Every picture is lazy-loaded unless `priority` is set (use that only
    for the first thing a visitor sees, like the top banner).
-   Any other image (SVG placeholders, logos) is shown as a plain <img>. */
+   Any other image (logos and the like) is shown as a plain <img>. */
 export default function Photo({ src, alt = "", sizes = "100vw", priority = false, style, ...rest }) {
   const info = photoInfo(src);
   const [loaded, setLoaded] = useState(false);
