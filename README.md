@@ -88,7 +88,7 @@ button, plus a button for each suggested amount, which open GPay / PhonePe with 
 filled in. Whenever you change the UPI ID, try a small payment from your own phone — some UPI
 apps limit link payments to personal (non-merchant) UPI IDs.
 
-**Interim UPI account** (`upiInterim`): the UPI details are the society's own current account
+**Interim UPI account** (`upiInterim`): the UPI details are the society's own savings account
 (the Union Bank of India QR code), so this is `false`. Set it to `true` only if the UPI is ever
 switched to a member's personal account: the Donate page then tells donors so.
 
