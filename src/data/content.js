@@ -285,6 +285,14 @@ export const faqs = [
     },
   },
   {
+    id: "f6",
+    q: { en: "Will I get a certificate for volunteering?", bn: "স্বেচ্ছাসেবক হিসেবে কাজ করলে কি শংসাপত্র পাব?" },
+    a: {
+      en: "Yes. If you volunteer in any of our projects, we will provide you with a participation certificate on request.",
+      bn: "হ্যাঁ। আমাদের যেকোনো প্রকল্পে স্বেচ্ছাসেবক হিসেবে কাজ করলে, অনুরোধ করলে আমরা আপনাকে একটি অংশগ্রহণের শংসাপত্র দেব।",
+    },
+  },
+  {
     id: "f5",
     q: { en: "Do you work outside Kolkata?", bn: "কলকাতার বাইরে কি কাজ হয়?" },
     a: {

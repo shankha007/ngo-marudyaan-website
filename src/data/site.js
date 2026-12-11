@@ -61,7 +61,7 @@ export const site = {
     upiButtons: true,
     /* Set to true only if the UPI above is ever a member's personal
        account rather than the society's: the Donate page then explains
-       this to donors. The UPI above is the society's current account
+       this to donors. The UPI above is the society's savings account
        (Union Bank of India QR), so this is off. */
     upiInterim: false,
     bank: {
@@ -70,7 +70,7 @@ export const site = {
       bankName: "Union Bank of India",
       branch: "Belgharia",
       ifsc: "UBIN0575321",
-      accountType: "Current",
+      accountType: "Savings",
     },
     taxNote: false, // set true to show the 80G number on the Donate page (needs registration.eightyG)
   },
