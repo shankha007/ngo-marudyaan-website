@@ -53,17 +53,17 @@ export const site = {
   donation: {
     // The QR code, upiId and upiName must all be the same UPI account.
     qrImage: "/images/donate-qr.png",
-    upiId: "ribhumaster@oksbi",
-    upiName: "Shankha Shubhra Das",       // account holder's name, as UPI apps show it
+    upiId: "QR919163178138-3418@unionbankofindia",
+    upiName: "MARUDYAAN",                 // account holder's name, as UPI apps show it
     /* On phones, show "Pay with a UPI app" buttons that open GPay / PhonePe
        with the UPI ID (and amount) already filled in.
        Only switch on when upiId above is a real UPI ID. */
     upiButtons: true,
-    /* The UPI above is a Governing Body member's account, used until the
-       bank issues a UPI QR code for the society's current account. While
-       true, the Donate page explains this to donors. Set to false once
-       qrImage, upiId and upiName are the society's own account. */
-    upiInterim: true,
+    /* Set to true only if the UPI above is ever a member's personal
+       account rather than the society's: the Donate page then explains
+       this to donors. The UPI above is the society's current account
+       (Union Bank of India QR), so this is off. */
+    upiInterim: false,
     bank: {
       accountName: "MARUDYAAN",
       accountNumber: "753202010003418",

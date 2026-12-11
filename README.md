@@ -88,10 +88,9 @@ button, plus a button for each suggested amount, which open GPay / PhonePe with 
 filled in. Whenever you change the UPI ID, try a small payment from your own phone — some UPI
 apps limit link payments to personal (non-merchant) UPI IDs.
 
-**Interim UPI account** (`upiInterim: true`): for now the UPI details are a Governing Body
-member's personal account, and the Donate page tells donors so. When the bank issues a UPI QR
-code for the society's current account, replace the QR image, `upiId` and `upiName`, then set
-`upiInterim: false`.
+**Interim UPI account** (`upiInterim`): the UPI details are the society's own current account
+(the Union Bank of India QR code), so this is `false`. Set it to `true` only if the UPI is ever
+switched to a member's personal account: the Donate page then tells donors so.
 
 ### 3. `src/data/projects.js` — the Gallery's project albums
 
@@ -233,8 +232,6 @@ code:
 - **80G certificate** — once it is granted, add its number as `registration.eightyG` and set
   `donation.taxNote: true` in `src/data/site.js`, and update the "tax exemption" FAQ answer in
   `src/data/content.js`.
-- **The society's own UPI** — swap the interim personal UPI for the current account's
-  (see "Interim UPI account" above).
 - **Testimonials** — the home page "Voices" section stays hidden until you add real quotes,
   with the person's written consent, to `testimonials` in `src/data/content.js`.
 - **YouTube / Twitter (X)** — add the links in `social` in `src/data/site.js` if the NGO opens
