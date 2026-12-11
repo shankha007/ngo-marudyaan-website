@@ -14,7 +14,7 @@ const tierLooks = [
   { card: "bg-oasis-600 text-white", sub: "text-white/85", upi: "border-white/25 hover:bg-white/10" },
   { card: "bg-oasis-800 text-white", sub: "text-white/85", upi: "border-white/25 hover:bg-white/10" },
 ];
-import { donationTiers, team } from "../data/content";
+import { donationTiers } from "../data/content";
 import { site } from "../data/site";
 import { useLang } from "../i18n/LanguageContext";
 import usePageMeta from "../hooks/usePageMeta";
@@ -24,9 +24,6 @@ export default function Donate() {
   const { t, tr } = useLang();
   const [qrFailed, setQrFailed] = useState(false);
   const { donation, contact } = site;
-  // the UPI account holder, if they are on the team: shown with their role so
-  // donors can see the personal name their app shows belongs to the NGO
-  const upiHolder = team.find((m) => m.name.en === donation.upiName);
 
   usePageMeta(...pageMeta("/donate", t));
 
@@ -104,11 +101,6 @@ export default function Donate() {
                 <p className="font-semibold text-ink-2">
                   {/* exactly as the UPI app shows it, in any language */}
                   {donation.upiName}
-                  {upiHolder && (
-                    <span className="font-normal">
-                      {" "}· {tr(upiHolder.role)}, {site.name}
-                    </span>
-                  )}
                 </p>
                 {donation.upiInterim && (
                   <p className="mt-3 rounded-2xl border border-line px-4 py-3 text-left text-ink-2">
