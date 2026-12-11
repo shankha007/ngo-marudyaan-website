@@ -41,7 +41,6 @@ export default function Footer() {
           className="pointer-events-none absolute -top-40 right-0 -z-10 h-96 w-96 rounded-full bg-oasis-500/30 blur-3xl"
         />
 
-        {/* big call to action */}
         <div className="container-page flex flex-col items-start justify-between gap-8 border-b border-white/10 py-14 sm:py-16 lg:flex-row lg:items-end">
           <h2 className="font-display max-w-2xl text-4xl leading-[1.05] font-bold text-balance text-white sm:text-5xl">
             {t("home.cta.title")}

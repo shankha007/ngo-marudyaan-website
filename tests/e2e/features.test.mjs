@@ -1,5 +1,5 @@
 /* Features: gallery filters & lightbox, donate page (copy buttons, QR,
-   WhatsApp link), both forms (validation + the email they open), FAQ,
+   WhatsApp link), all three forms (validation + the email they open), FAQ,
    impact counters — plus warnings for placeholder content still on the site. */
 import { bannerSlides } from "../../src/data/banner.js";
 import { donationTiers, faqs, helpPrograms, programs, team, volunteerRoles } from "../../src/data/content.js";
@@ -38,7 +38,7 @@ export default async function features({ browser, base, report }) {
     for (const p of programs.filter((p) => p.project && !ids.includes(p.project))) issues.push(`programme "${p.id}" points at unknown project "${p.project}"`);
     report.check(issues.length === 0, `gallery projects match their photo folders (${projects.length} projects, ${galleryPhotos.length} photos)`, issues.join("; "));
 
-    /* the house rule: four photos per project. Anything extra in a folder is
+    /* the house rule: five photos per project. Anything extra in a folder is
        never shown, so it would just sit in the repo unnoticed. */
     const tooMany = Object.entries(listProjectPhotoFiles(ROOT))
       .filter(([, files]) => files.length > MAX_PHOTOS_PER_PROJECT)

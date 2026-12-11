@@ -50,7 +50,7 @@ export default async function smoke({ browser, base, quick, report }) {
         });
 
         const is404Page = route.includes("does-not-exist");
-        // expected, not bugs: the 404 page's own status, and the QR image while it hasn't been added
+        // expected, not bugs: the 404 page's own status, and the QR image if it is missing
         const expected = (u) => (is404Page && u.startsWith(base + route)) || (!qrExists && u.includes("donate-qr"));
         const http = page.errors.http.filter((h) => !expected(h.url));
         // "Failed to load resource" messages duplicate the request check above (which has the URL)
